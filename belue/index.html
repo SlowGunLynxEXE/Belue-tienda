@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BeLue Art Design — Tienda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/shop.css">
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="main-nav">
+    <a href="index.html" class="logo">Be<span>Lue</span></a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link active">Tienda</a>
+      <a href="#categorias" class="nav-link">Categorías</a>
+      <a href="#nosotros" class="nav-link">Nosotros</a>
+    </div>
+    <div class="nav-right">
+      <button class="btn-cart" id="btn-cart" onclick="openCart()">
+        <span>🛍</span> Carrito
+        <span class="cart-badge" id="cart-badge">0</span>
+      </button>
+      <a href="admin/login.html" class="btn-admin">Admin</a>
+    </div>
+    <button class="nav-toggle" id="nav-toggle" onclick="toggleMenu()">☰</button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu hidden" id="mobile-menu">
+    <a href="index.html">Tienda</a>
+    <a href="#categorias">Categorías</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="admin/login.html">Admin</a>
+  </div>
+
+  <!-- FLYER HERO -->
+  <section class="flyer" id="flyer">
+    <div class="flyer-overlay"></div>
+    <div class="flyer-deco" id="flyer-deco">♥</div>
+    <div class="flyer-content">
+      <span class="flyer-tag" id="flyer-tag">Temporada especial</span>
+      <h1 id="flyer-title">Regalos únicos<br><em>hechos con amor</em></h1>
+      <p id="flyer-sub">Bisutería · Resina · Papelería creativa — todo personalizable a tu gusto.</p>
+      <a href="#productos" class="btn-flyer">Ver catálogo ↓</a>
+    </div>
+  </section>
+
+  <!-- SEARCH & FILTER BAR -->
+  <div class="toolbar" id="productos">
+    <div class="search-wrap">
+      <input class="search-input" type="text" id="search-input" placeholder="🔍 Buscar productos..." oninput="renderShop()">
+      <select class="sort-select" id="sort-select" onchange="renderShop()">
+        <option value="default">Ordenar</option>
+        <option value="price-asc">Precio: menor</option>
+        <option value="price-desc">Precio: mayor</option>
+        <option value="name">Nombre A–Z</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- CAT CHIPS -->
+  <div class="cat-scroll" id="cat-scroll"></div>
+
+  <!-- SHOP LAYOUT -->
+  <div class="shop-layout" id="categorias">
+    <!-- SIDEBAR FILTERS -->
+    <aside class="sidebar">
+      <h4 class="sidebar-title">Filtrar por</h4>
+      <div id="sidebar-cats"></div>
+      <hr class="divider">
+      <h4 class="sidebar-title">Estado</h4>
+      <label class="filter-check"><input type="checkbox" id="f-disponible" checked onchange="renderShop()"> Disponible</label>
+      <label class="filter-check"><input type="checkbox" id="f-agotado" onchange="renderShop()"> Agotado</label>
+    </aside>
+
+    <!-- PRODUCTS -->
+    <main class="products-area">
+      <div class="products-top">
+        <span id="prod-count">Cargando...</span>
+      </div>
+      <div class="products-grid" id="products-grid"></div>
+    </main>
+  </div>
+
+  <!-- NOSOTROS -->
+  <section class="about" id="nosotros">
+    <div class="about-inner">
+      <div class="about-text">
+        <span class="section-tag">Sobre BeLue</span>
+        <h2>Arte hecho con <em>corazón</em></h2>
+        <p>En BeLue Art Design creamos piezas únicas en resina, bisutería y papelería creativa. Cada producto es personalizable — tú eliges el color, diseño y estilo.</p>
+        <p style="margin-top:.75rem;font-size:.85rem;color:var(--muted);">"El gozo del Señor es mi fortaleza." — Nehemías 8:10</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat"><span class="stat-num">100%</span><span class="stat-lbl">Personalizable</span></div>
+        <div class="stat"><span class="stat-num">★ 5.0</span><span class="stat-lbl">Calificación</span></div>
+        <div class="stat"><span class="stat-num">RD</span><span class="stat-lbl">Santo Domingo</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-logo">Be<span>Lue</span></div>
+    <p class="footer-sub">Resina · Bisutería · Papelería creativa</p>
+    <div class="footer-links">
+      <a href="https://instagram.com/belue_rd" target="_blank">📸 @belue_rd</a>
+      <a href="https://wa.me/18091234567" target="_blank">💬 WhatsApp</a>
+    </div>
+    <p class="footer-copy">© 2026 BeLue Art Design. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div class="drawer-overlay hidden" id="drawer-overlay" onclick="closeCart()"></div>
+  <div class="cart-drawer hidden" id="cart-drawer">
+    <div class="drawer-header">
+      <h3>Mi Carrito</h3>
+      <button class="drawer-close" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer" id="cart-footer"></div>
+  </div>
+
+  <!-- PRODUCT MODAL -->
+  <div class="modal-overlay hidden" id="modal-overlay" onclick="if(event.target===this)closeModal()">
+    <div class="modal" id="modal"></div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>
