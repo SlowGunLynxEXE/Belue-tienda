@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BeLue — Panel Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body-bg">
+
+  <!-- ADMIN NAV -->
+  <nav class="admin-nav">
+    <div class="admin-logo">Be<span>Lue</span> <small>Admin</small></div>
+    <div class="admin-nav-right">
+      <a href="../index.html" class="btn-sm">← Ver tienda</a>
+      <button class="btn-sm btn-danger" onclick="logout()">Salir</button>
+    </div>
+  </nav>
+
+  <div class="admin-layout">
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+      <div class="admin-menu-item active" onclick="showTab('dashboard', this)">📊 Dashboard</div>
+      <div class="admin-menu-item" onclick="showTab('products', this)">📦 Productos</div>
+      <div class="admin-menu-item" onclick="showTab('add-product', this)">➕ Agregar</div>
+      <div class="admin-menu-item" onclick="showTab('categories', this)">🏷 Categorías</div>
+      <div class="admin-menu-item" onclick="showTab('flyer', this)">🎨 Flyer</div>
+      <div class="admin-menu-item" onclick="showTab('orders', this)">🛒 Pedidos</div>
+      <div class="admin-menu-item" onclick="showTab('settings', this)">⚙ Ajustes</div>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="admin-content" id="admin-content"></main>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    // Auth guard
+    if (!sessionStorage.getItem('belue_admin')) window.location.href = 'login.html';
+    function logout() { sessionStorage.removeItem('belue_admin'); window.location.href = 'login.html'; }
+    // Init
+    showTab('dashboard', document.querySelector('.admin-menu-item'));
+  </script>
+</body>
+</html>
